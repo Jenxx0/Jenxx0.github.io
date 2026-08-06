@@ -1,0 +1,231 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ffe6e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Poppins',
+    sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #bb1d32;  
+    margin: 120px auto 40px auto;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    perspective: 1000px;
+}
+
+.envelope-letter {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 270px;
+    height: 180px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.6s ease-in-out, z-index 0.6s; 
+    z-index: 2; 
+    overflow-y: hidden;
+    transform: translateY(0);
+}
+
+.envelope-letter h2 {
+    font-size: 24px;
+    color: #110000;
+    margin-bottom: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.envelope-letter p {
+    font-size: 14px;
+    color: #444444;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.envelope-body {
+    position: absolute;
+    width: 0;
+    bottom: 0;
+    height: 0;
+    border-left: 150px solid #ad2727;
+    border-right: 150px solid #ad2727;
+    border-bottom: 100px solid #860c0c;
+    border-top: 100px solid transparent;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;  
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #df3838;
+    transform-origin: top;
+    transition: transform 0.4s ease-in-out;
+   z-index: 0.4;
+    z-index: 5;
+}
+
+.envelope-wrapper.open .envelope-flap
+{
+    transform: rotateX(180deg); 
+    z-index: 1;
+}
+
+.envelope-wrapper.open .envelope-letter {
+    transform: translateY(-130px);
+    z-index: 5;
+    transition: transform 0.6s ease-in-out 0.3s,
+    z-index 0s 0.3s;
+}
+
+.container {
+    position: relative;
+}
+.ballons {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.ballons .balloon {
+    width: 50px;
+    height: 70px;
+    background-color: #ff4d6d;
+    border-radius: 50% 50% 50% 50%;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+.ballons .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background-color: #ff4d6d;
+    transform: translateX(-50%);
+}
+
+.ballons .balloon1 {
+    background-color: #ff4d6d;
+    animation-delay: 0s;
+}
+.ballons .balloon2 {
+    background-color: #ffb84d;
+    animation-delay: 1s;
+}
+.ballons .balloon3 {
+    background-color: #4dff4d;
+    animation-delay: 2s;
+}
+.ballons .balloon4 {
+    background-color: #4d4dff;
+    animation-delay: 3s;
+}
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-50px);
+    }
+}
+
+.ballons .balloon::after {
+    background-color: inherit;
+}
+
+.ballons .balloon1::after {
+    background-color: #ff4d6d;
+}
+.ballons .balloon2::after {
+    background-color: #ffb84d;
+}
+.ballons .balloon3::after {
+    background-color: #4dff4d;
+}
+.ballons .balloon4::after {
+    background-color: #4d4dff;
+}
+
+.ballons .balloon1 {
+    animation-delay: 0s;
+}
+
+.ballons .balloon2 {
+    animation-delay: 1s;
+}   
+
+.ballons .balloon3 {
+    animation-delay: 2s;
+}   
+
+.ballons .balloon4 {
+    animation-delay: 3s;
+}
+
+.ballons .balloon1::after {
+    background-color: #ff4d6d;
+}
+.ballons .balloon2::after {
+    background-color: #ffb84d;
+}
+.ballons .balloon3::after {
+    background-color: #4dff4d;
+}
+.ballons .balloon4::after {
+    background-color: #4d4dff;
+}
+
+.button-wrapper {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.button-wrapper button {
+    margin: 0 5px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background-color: #00050a;
+    color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(209, 73, 91, 0.3);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.button-wrapper button:hover {
+    background-color: #0479ee;
+    transform: translateY(-2px);
+}
